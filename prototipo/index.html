@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa Lucía · Servicio Técnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/prototipo.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="logo">SL</span><span>Santa Lucía<small>SERVICIO TÉCNICO</small></span></a>
+      <nav class="nav-links">
+        <a class="active" href="index.html">Inicio</a><a href="tienda.html">Catálogo</a><a href="cita.html">Agendar cita</a>
+        <a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="tienda.html" aria-label="Carrito">🛒<span class="cart-count" id="cartCount">0</span></a>
+        <a class="btn btn-primary hide-mobile" href="cita.html">Agendar una cita</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav"><a href="index.html">Inicio</a><a href="tienda.html">Catálogo</a><a href="cita.html">Agendar cita</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">📍 Chilca, Huancayo · Atención el mismo día</span>
+      <h1>Tu lavadora entra fallando y sale andando hoy.</h1>
+      <p>Reparación, mantenimiento e instalación de lavadoras, secadoras, refrigeradoras, congeladoras, microondas y cocinas. Repuestos originales, garantía de 90 días y atención a domicilio o en taller.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="cita.html">Agendar una cita</a>
+        <a class="btn btn-outline" href="https://wa.me/51964618892" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" href="tienda.html">Ver repuestos</a>
+      </div>
+      <div class="hero-badges">
+        <div class="float-badge">🛡️ Garantía de 90 días</div>
+        <div class="float-badge">🏠 Atención a domicilio</div>
+      </div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="card stat"><strong>+12 años</strong><span class="muted">de experiencia local</span></div>
+    <div class="card stat"><strong>90 días</strong><span class="muted">de garantía por escrito</span></div>
+    <div class="card stat"><strong>Mismo día</strong><span class="muted">atención en Huancayo</span></div>
+    <div class="card stat"><strong>Yape / tarjeta</strong><span class="muted">formas de pago</span></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2rem">
+      <h2>Marcas que confían en nosotros</h2>
+      <p class="muted">Trabajamos con las principales marcas del mercado</p>
+    </div>
+    <div class="brand-grid">
+      <div class="card" style="padding:1rem;text-align:center;font-weight:800">LG</div><div class="card" style="padding:1rem;text-align:center;font-weight:800">Samsung</div>
+      <div class="card" style="padding:1rem;text-align:center;font-weight:800">Whirlpool</div><div class="card" style="padding:1rem;text-align:center;font-weight:800">Electrolux</div>
+      <div class="card" style="padding:1rem;text-align:center;font-weight:800">Bosch</div><div class="card" style="padding:1rem;text-align:center;font-weight:800">Mabe</div>
+      <div class="card" style="padding:1rem;text-align:center;font-weight:800">Indurama</div><div class="card" style="padding:1rem;text-align:center;font-weight:800">Miray</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2rem"><h2>Encuentra lo que necesitas</h2><p class="muted">Repuestos y accesorios organizados por categoría</p></div>
+    <div class="chips" style="justify-content:center">
+      <a class="chip" href="tienda.html">⚙️ Motores</a><a class="chip" href="tienda.html">💧 Bombas</a><a class="chip" href="tienda.html">🔌 Tarjetas electrónicas</a>
+      <a class="chip" href="tienda.html">🌡️ Sensores</a><a class="chip" href="tienda.html">⚡ Componentes eléctricos</a><a class="chip" href="tienda.html">🔧 Accesorios</a>
+      <a class="chip" href="tienda.html">🏠 Electrodomésticos</a><a class="chip" href="tienda.html">📦 Otros</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem">
+      <div><h2>Repuestos disponibles</h2><p class="muted">Componentes y accesorios para tu equipo, con entrega en taller o a domicilio</p></div>
+      <a class="btn btn-outline" href="tienda.html">Ver catálogo completo</a>
+    </div>
+    <div class="grid-4" id="featured"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="servicios">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2rem"><h2>Servicios que ofrecemos</h2><p class="muted">Diagnóstico sin costo, garantía de 90 días y prueba de funcionamiento antes de entregar</p></div>
+    <div class="grid-3" id="services"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2rem"><h2>Reseñas de clientes</h2><p class="muted">Opiniones publicadas tal como llegan, sin editar</p></div>
+    <div class="grid-3">
+      <div class="card panel"><div style="color:#F59E0B;font-size:1.2rem">★★★★★</div><p>“Vinieron el mismo día y me explicaron todo. La lavadora quedó como nueva.”</p><strong>— Ana T.</strong></div>
+      <div class="card panel"><div style="color:#F59E0B;font-size:1.2rem">★★★★★</div><p>“Precio justo y garantía por escrito. Recomendado para refrigeradoras.”</p><strong>— Luis M.</strong></div>
+      <div class="card panel"><div style="color:#F59E0B;font-size:1.2rem">★★★★★</div><p>“Encontré el repuesto exacto para mi secadora. Atención muy amable.”</p><strong>— Rosa C.</strong></div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem"><a class="btn btn-ghost" href="https://maps.google.com" target="_blank" rel="noopener">Ver reseñas en Google Maps</a></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="contacto">
+  <div class="container split">
+    <div class="card form-card">
+      <h3>Contáctanos</h3><p class="muted">Escríbenos tu falla y te respondemos con un estimado el mismo día.</p>
+      <form id="contactForm">
+        <div class="field"><label for="cName">Nombre</label><input id="cName" class="input" required placeholder="Tu nombre"><div class="error-msg"></div></div>
+        <div class="field"><label for="cContact">Correo o teléfono</label><input id="cContact" class="input" required placeholder="correo@ejemplo.com o 9XXXXXXXX"><div class="error-msg"></div></div>
+        <div class="field"><label for="cMsg">¿Qué problema tiene tu equipo?</label><textarea id="cMsg" class="input" rows="4" required placeholder="Describe la falla, marca y modelo"></textarea><div class="error-msg"></div></div>
+        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="card panel"><h3 style="margin-bottom:.5rem">Taller Santa Lucía</h3><p class="muted" style="margin:.2rem 0">📍 Av. 28 de Julio 723 · Chilca, Huancayo</p><p class="muted" style="margin:.2rem 0">📞 +51 964 618 892</p><p class="muted" style="margin:.2rem 0">✉️ contacto@santalucia.pe</p><p class="muted" style="margin:.2rem 0">🕘 Lun a Sáb · 9:00 – 19:00</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-primary" href="cita.html">Agendar cita</a><a class="btn btn-outline" href="https://wa.me/51964618892" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden"><img src="assets/img/fachada.webp" alt="Fachada del taller Santa Lucía" style="width:100%;height:180px;object-fit:cover"><div style="padding:1rem"><strong>Taller Santa Lucía</strong><div class="muted">Av. 28 de Julio 723, Chilca</div></div></div>
+      <div class="card" style="padding:0;overflow:hidden;min-height:160px;background:linear-gradient(135deg,#DBEAFE,#E0F2FE);display:grid;place-items:center"><div style="text-align:center"><div style="font-size:2.5rem">🗺️</div><strong>Mapa del taller</strong><div class="muted">Cómo llegar</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="margin:2rem auto">
+  <div class="card" style="padding:1.5rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <div><h3 style="margin:0">Libro de Reclamaciones</h3><p class="muted" style="margin:.25rem 0 0">Conforme al Código de Protección y Defensa del Consumidor - Ley N° 29571</p></div>
+    <a class="btn" style="background:#B91C1C;color:#fff" href="#">Ingresar aquí</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><div class="brand" style="color:#fff"><span class="logo">SL</span><span>Santa Lucía<small style="color:#BFDBFE">SERVICIO TÉCNICO</small></span></div><p style="color:#BFDBFE;margin-top:1rem;max-width:40ch">Diagnóstico honesto, garantía de 90 días y atención a domicilio o en taller. Todo para tu hogar y más.</p></div>
+    <div><strong>Contacto</strong><p style="color:#BFDBFE">Av. 28 de Julio 723<br>Chilca, Huancayo<br>+51 964 618 892<br>contacto@santalucia.pe</p></div>
+    <div><strong>Enlaces</strong><p><a href="tienda.html">Catálogo</a><br><a href="cita.html">Agendar cita</a><br><a href="#servicios">Servicios</a><br><a href="#contacto">Contacto</a><br><a href="login.html">Acceso interno</a></p></div>
+  </div>
+  <div class="container" style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1E3A5F;color:#93C5FD;font-size:.9rem">© 2011–2026 Santa Lucía. Todos los derechos reservados.</div>
+</footer>
+<a href="https://wa.me/51964618892" target="_blank" rel="noopener" style="position:fixed;right:1rem;bottom:1rem;background:#22C55E;color:#fff;padding:.85rem 1.1rem;border-radius:999px;font-weight:800;box-shadow:var(--shadow);z-index:90">WhatsApp</a>
+
+<script src="assets/prototipo.js"></script>
+<script>
+const featured=[
+ {id:'p1',name:'Bomba de desagüe universal',brand:'LG',price:45,old:55,img:'assets/img/servicio-lavadora.webp',badge:'Oferta'},
+ {id:'p2',name:'Tarjeta electrónica lavadora',brand:'Samsung',price:153,old:180,img:'assets/img/producto-default.svg',badge:'-15%'},
+ {id:'p3',name:'Motor de secadora',brand:'Whirlpool',price:320,img:'assets/img/servicio-secadora.webp',badge:'Nuevo'},
+ {id:'p4',name:'Sensor de temperatura',brand:'Mabe',price:35,img:'assets/img/servicio-refrigeradora.webp'}
+];
+const services=[
+ {t:'Reparación de lavadoras',p:'desde S/ 150',d:'2–3 h',img:'assets/img/servicio-lavadora.webp'},
+ {t:'Secadoras',p:'desde S/ 160',d:'2 h',img:'assets/img/servicio-secadora.webp'},
+ {t:'Refrigeradoras',p:'desde S/ 220',d:'2–4 h',img:'assets/img/servicio-refrigeradora.webp'},
+ {t:'Congeladoras',p:'desde S/ 200',d:'2–3 h',img:'assets/img/servicio-congeladora.webp'},
+ {t:'Microondas',p:'Consultar',d:'1–2 h',img:'assets/img/servicio-microondas.webp'}
+];
+$('#featured').innerHTML=featured.map(p=>`<article class="card product-card"><div class="product-img"><img src="${p.img}" alt="${p.name}"><div class="badges">${p.badge?`<span class="badge ${p.badge==='Nuevo'?'badge-green':'badge-orange'}">${p.badge}</span>`:''}</div></div><div class="product-body"><div class="meta">${p.brand} · Repuesto</div><h4>${p.name}</h4><div class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><button class="btn btn-primary" data-add-cart data-id="${p.id}" data-name="${p.name}" data-brand="${p.brand}" data-price="${p.price}" data-img="${p.img}">Agregar al carrito</button></div></article>`).join('');
+$('#services').innerHTML=services.map(s=>`<article class="card service-card"><img src="${s.img}" alt="${s.t}"><div class="service-body"><h3>${s.t}</h3><div class="service-meta"><span>${s.p}</span><span>⏱ ${s.d}</span></div><a class="btn btn-primary" href="cita.html">Agendar</a></div></article>`).join('');
+$('#contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let ok=true;$$('.field',f).forEach(fd=>{const input=$('input,textarea',fd);const err=$('.error-msg',fd);if(input&&!input.value.trim()){fd.classList.add('error');err.textContent='Este campo es obligatorio';ok=false}else{fd.classList.remove('error');err.textContent=''}});if(ok){toast('Mensaje enviado. Te responderemos el mismo día.');f.reset()}});
+</script>
+</body>
+</html>

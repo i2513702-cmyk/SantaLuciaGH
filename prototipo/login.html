@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso · Santa Lucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/prototipo.css">
+</head>
+<body>
+<main class="login-shell">
+  <div class="login-card">
+    <div class="login-brand">
+      <div>
+        <a class="brand" href="index.html" style="color:#fff"><span class="logo" style="background:#fff;color:#0369A1">SL</span><span>Santa Lucía<small style="color:#BFDBFE">SERVICIO TÉCNICO</small></span></a>
+        <h1 style="margin-top:2rem;font-size:clamp(2rem,4vw,3.2rem)">Tu taller, bajo control.</h1>
+        <p style="color:#E0F2FE;max-width:36ch">Gestiona ventas, inventario, citas y KPIs desde un solo lugar.</p>
+      </div>
+      <div>
+        <div class="login-feature">📦 Inventario y productos</div>
+        <div class="login-feature">📅 Citas y reparaciones</div>
+        <div class="login-feature">📊 KPIs y reportes</div>
+        <div class="login-feature">🔐 Acceso protegido</div>
+      </div>
+    </div>
+    <div class="login-form">
+      <h2 style="font-size:1.8rem;margin-bottom:.25rem">Hola de nuevo</h2>
+      <p class="muted" style="margin-bottom:1.5rem">Ingresa con tu usuario o correo.</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="user">Usuario o correo</label><input id="user" class="input" autocomplete="username" placeholder="admin@santalucia.pe"><div class="error-msg"></div></div>
+        <div class="field"><label for="pass">Contraseña</label><div style="position:relative"><input id="pass" class="input" type="password" autocomplete="current-password" placeholder="••••••••" style="padding-right:3rem"><button type="button" id="togglePass" style="position:absolute;right:.5rem;top:50%;transform:translateY(-50%);border:0;background:transparent;cursor:pointer;font-weight:700;color:var(--primary-dark)">Ver</button></div><div class="error-msg"></div></div>
+        <div id="loginError" class="error-msg" style="min-height:1.4em"></div>
+        <div id="attempts" class="badge badge-blue" style="margin-bottom:1rem">Intentos restantes: 3</div>
+        <button class="btn btn-primary" type="submit" style="width:100%" id="loginBtn">Iniciar sesión</button>
+      </form>
+      <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-size:.92rem"><a href="#" style="color:var(--primary-dark);font-weight:700" onclick="toast('Recuperación de contraseña (simulada)');return false">Olvidé mi contraseña</a><a href="index.html" style="color:var(--muted);font-weight:600">Volver al sitio</a></div>
+      <p class="muted" style="font-size:.8rem;margin-top:1.5rem">Al continuar aceptas las políticas de uso interno. Este es un prototipo de demostración.</p>
+    </div>
+  </div>
+</main>
+<script src="assets/prototipo.js"></script>
+<script>
+let attempts=3, locked=false;
+$('#togglePass').onclick=()=>{ const p=$('#pass'); p.type=p.type==='password'?'text':'password'; $('#togglePass').textContent=p.type==='password'?'Ver':'Ocultar'; };
+$('#loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const u=$('#user'), p=$('#pass'); let ok=true;
+  [u,p].forEach(el=>{ const f=el.closest('.field'); const err=$('.error-msg',f); if(!el.value.trim()){ f.classList.add('error'); err.textContent='Este campo es obligatorio'; ok=false; } else { f.classList.remove('error'); err.textContent=''; } });
+  if(!ok || locked) return;
+  $('#loginError').textContent=''; $('#loginBtn').textContent='Ingresando…'; $('#loginBtn').disabled=true;
+  setTimeout(()=>{
+    if(u.value.trim()==='admin' || u.value.trim()==='admin@santalucia.pe'){
+      toast('Bienvenido, Carlos');
+      window.location.href='admin.html';
+    } else {
+      attempts--; $('#attempts').textContent='Intentos restantes: '+attempts;
+      $('#loginError').textContent='Usuario o contraseña incorrectos.';
+      $('#loginBtn').textContent='Iniciar sesión'; $('#loginBtn').disabled=false;
+      if(attempts<=0){ locked=true; $('#loginBtn').disabled=true; $('#loginError').textContent='Cuenta bloqueada temporalmente. Contacta al administrador.'; $('#attempts').className='badge badge-red'; $('#attempts').textContent='Bloqueado'; }
+    }
+  },900);
+});
+</script>
+</body>
+</html>

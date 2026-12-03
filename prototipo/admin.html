@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Santa Lucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/prototipo.css">
+</head>
+<body style="background:#F1F5F9">
+<header class="topbar"><div class="container"><div class="nav">
+  <a class="brand" href="index.html"><span class="logo">SL</span><span>Santa Lucía<small>PANEL ADMINISTRATIVO</small></span></a>
+  <nav class="nav-links"><a class="active" href="admin.html">Panel</a><a href="#kpis">KPIs</a><a href="#reparaciones">Reparaciones</a><a href="index.html">Ver sitio</a><a href="login.html">Cerrar sesión</a></nav>
+  <div class="nav-actions"><span class="badge badge-blue">Administrador</span><button class="icon-btn menu-btn" id="menuBtn">☰</button></div>
+</div><div class="mobile-nav" id="mobileNav"><a href="admin.html">Panel</a><a href="#kpis">KPIs</a><a href="#reparaciones">Reparaciones</a><a href="index.html">Ver sitio</a></div></div></header>
+
+<section class="section" style="padding-bottom:1.5rem"><div class="container">
+  <div style="display:flex;justify-content:space-between;gap:1rem;align-items:end;flex-wrap:wrap">
+    <div><span class="eyebrow">📊 Resumen del negocio</span><h1 style="margin-top:1rem;font-size:clamp(2rem,3.2vw,2.8rem)">Panel de Administración</h1><p class="muted" style="margin:0">Bienvenido, Carlos. Este es el estado de Santa Lucía hoy.</p></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-ghost" onclick="toast('Reporte impreso (simulado)')">Imprimir</button><button class="btn btn-primary" onclick="toast('Datos actualizados')">Actualizar datos</button></div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+  <h2 style="font-size:1.25rem">Desempeño comercial</h2>
+  <div class="kpi-grid" id="commercialKpis"></div>
+  <h2 style="font-size:1.25rem;margin-top:2rem">Operaciones</h2>
+  <div class="kpi-grid" id="opsKpis"></div>
+
+  <div class="split" style="margin-top:2rem">
+    <div class="card panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><h3 style="margin:0">Ventas últimos 14 días</h3><span class="badge badge-green">+12% vs. periodo anterior</span></div>
+      <div class="bar-chart" id="salesChart"></div>
+    </div>
+    <div class="card panel">
+      <h3>Ingresos por categoría</h3>
+      <div style="display:flex;flex-direction:column;gap:.9rem;margin-top:1rem" id="catChart"></div>
+    </div>
+  </div>
+
+  <div class="card panel" style="margin-top:2rem" id="reparaciones">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem"><div><h3 style="margin:0">Reparaciones activas</h3><p class="muted" style="margin:.25rem 0 0">Órdenes de servicio en curso y su estado.</p></div><select class="input" style="max-width:220px" id="repFilter"><option value="">Todos los estados</option><option>RECIBIDO</option><option>DIAGNOSTICO</option><option>EN_REPARACION</option><option>ESPERANDO_REPUESTO</option><option>REPARADO</option></select></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>OS</th><th>Cliente</th><th>Equipo</th><th>Estado</th><th>Técnico</th><th>Ingreso</th><th></th></tr></thead><tbody id="repBody"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="section section-alt" id="kpis"><div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem"><div><h2 style="margin:0">Indicadores del negocio</h2><p class="muted" style="margin:.25rem 0 0">KPIs calculados con datos reales del periodo.</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><input class="input" type="date" id="from" style="max-width:160px"><input class="input" type="date" id="to" style="max-width:160px"><button class="btn btn-primary" onclick="filterKpis()">Aplicar</button><button class="btn btn-ghost" onclick="toast('CSV exportado (simulado)')">Exportar CSV</button></div></div>
+  <div class="card panel" style="margin-bottom:1.5rem"><div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><strong>Cumplimiento de metas</strong><strong style="color:var(--success)">83%</strong></div><div class="progress"><i style="width:83%"></i></div></div>
+  <div class="grid-3" id="kpiCards"></div>
+  <div class="split" style="margin-top:2rem">
+    <div class="card panel"><h3>Evolución de primera atención</h3><div class="bar-chart" id="kpiChart1"></div></div>
+    <div class="card panel"><h3>Conversión web</h3><div style="display:flex;flex-direction:column;gap:.7rem;margin-top:1rem" id="kpiChart2"></div></div>
+  </div>
+</div></section>
+
+<footer class="footer"><div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><strong>Santa Lucía Servicio Técnico</strong><span style="color:#BFDBFE">Panel interno · Datos de demostración</span></div></footer>
+<script src="assets/prototipo.js"></script>
+<script>
+const commercial=[{l:'Ventas totales',v:'S/ 12,450',t:'+8%',up:true},{l:'Ventas del mes',v:'S/ 3,280',t:'+12%',up:true},{l:'Pedidos del mes',v:'48',t:'+5',up:true},{l:'Ticket promedio',v:'S/ 68.33',t:'+2%',up:true},{l:'Margen bruto',v:'32%',t:'-1%',up:false}];
+const ops=[{l:'Citas de hoy',v:'7',t:'3 pendientes'},{l:'Citas sin técnico',v:'2',t:'Requieren asignación',warn:true},{l:'Reparaciones activas',v:'5',t:'2 listas para entrega'},{l:'Clientes registrados',v:'126',t:'+9 este mes'},{l:'Valor de inventario',v:'S/ 24,800',t:'Actualizado hoy'}];
+$('#commercialKpis').innerHTML=commercial.map(k=>`<div class="card kpi"><div class="muted">${k.l}</div><div class="value">${k.v}</div><div class="trend ${k.up?'up':'down'}">${k.t} vs. anterior</div></div>`).join('');
+$('#opsKpis').innerHTML=ops.map(k=>`<div class="card kpi"><div class="muted">${k.l}</div><div class="value">${k.v}</div><div class="trend ${k.warn?'down':''}">${k.t}</div></div>`).join('');
+const sales=[420,380,510,460,620,580,710,660,740,690,820,780,900,860], labels=['19','20','21','22','23','24','25','26','27','28','29','30','01','02'];
+$('#salesChart').innerHTML=sales.map((v,i)=>`<div class="bar" style="height:${v/9}%" title="S/ ${v}"><span>${labels[i]}</span></div>`).join('');
+const cats=[{l:'Tarjetas electrónicas',v:34,c:'var(--primary)'},{l:'Bombas',v:24,c:'var(--primary-dark)'},{l:'Motores',v:18,c:'var(--accent)'},{l:'Sensores',v:14,c:'#22C55E'},{l:'Accesorios',v:10,c:'#8B5CF6'}];
+$('#catChart').innerHTML=cats.map(c=>`<div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:.9rem"><span>${c.l}</span><span>${c.v}%</span></div><div class="progress" style="margin-top:.3rem"><i style="width:${c.v}%;background:${c.c}"></i></div></div>`).join('');
+const repairs=[{code:'OS-128',c:'Ana Torres',eq:'Lavadora LG TurboWash',st:'EN_REPARACION',tech:'Luis M.',date:'02/12/2026'},{code:'OS-127',c:'Rosa Ccahuana',eq:'Refrigeradora Samsung',st:'ESPERANDO_REPUESTO',tech:'Pedro Q.',date:'01/12/2026'},{code:'OS-125',c:'Miguel Ángel',eq:'Secadora Whirlpool',st:'REPARADO',tech:'Luis M.',date:'30/11/2026'},{code:'OS-124',c:'Julia Paredes',eq:'Microondas LG',st:'DIAGNOSTICO',tech:'Ana R.',date:'29/11/2026'}];
+const colors={RECIBIDO:'badge-gray',DIAGNOSTICO:'badge-blue',EN_REPARACION:'badge-orange',ESPERANDO_REPUESTO:'badge-red',REPARADO:'badge-green',ESPERANDO_APROBACION:'badge-orange',LISTO_ENTREGA:'badge-green'};
+function renderRepairs(filter=''){ const list=filter?repairs.filter(r=>r.st===filter):repairs; $('#repBody').innerHTML=list.map(r=>`<tr><td><strong>${r.code}</strong></td><td>${r.c}</td><td>${r.eq}</td><td><span class="badge ${colors[r.st]||'badge-gray'}">${r.st.replaceAll('_',' ')}</span></td><td>${r.tech}</td><td>${r.date}</td><td><button class="btn btn-ghost" onclick="openRepair('${r.code}')">Ver</button></td></tr>`).join(''); }
+$('#repFilter').onchange=e=>renderRepairs(e.target.value); renderRepairs();
+const kpis=[{l:'Tiempo medio de primera atención',v:'18 h',m:'Meta ≤ 24 h',ok:true,n:'KPI-01'},{l:'Citas atendidas dentro de 24 h',v:'92%',m:'Meta ≥ 90%',ok:true,n:'KPI-02'},{l:'Tasa de conversión web',v:'2.4%',m:'Meta ≥ 2%',ok:true,n:'KPI-03'},{l:'Disponibilidad de repuestos',v:'87%',m:'Meta ≥ 85%',ok:true,n:'KPI-04'},{l:'Abandono de carrito',v:'64%',m:'Meta ≤ 70%',ok:true,n:'KPI-05'},{l:'Entrega de notificaciones',v:'96%',m:'Meta ≥ 95%',ok:true,n:'KPI-06'}];
+$('#kpiCards').innerHTML=kpis.map(k=>`<div class="card kpi"><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">${k.n}</span><span class="badge ${k.ok?'badge-green':'badge-red'}">${k.ok?'En meta':'Revisar'}</span></div><div class="muted" style="margin-top:.5rem">${k.l}</div><div class="value">${k.v}</div><div class="muted">${k.m}</div></div>`).join('');
+const kdata=[22,21,20,19,20,18,17,18,16,17,15,16,18,17]; $('#kpiChart1').innerHTML=kdata.map((v,i)=>`<div class="bar" style="height:${v*4}%" title="${v} h"><span>${i+1}</span></div>`).join('');
+$('#kpiChart2').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:700"><span>Visitas → Carritos</span><span>8.1%</span></div><div class="progress"><i style="width:8.1%"></i></div><div style="display:flex;justify-content:space-between;font-weight:700;margin-top:.5rem"><span>Carritos → Pedidos</span><span>2.4%</span></div><div class="progress"><i style="width:2.4%;background:var(--accent)"></i></div><div style="display:flex;justify-content:space-between;font-weight:700;margin-top:.5rem"><span>Pedidos → Pagados</span><span>72%</span></div><div class="progress"><i style="width:72%;background:var(--success)"></i></div>`;
+function filterKpis(){ toast('KPIs actualizados para el periodo seleccionado'); }
+function openRepair(code){ const r=repairs.find(x=>x.code===code); if(!r) return; const m=document.createElement('div'); m.className='modal-backdrop show'; m.innerHTML=`<div class="modal"><button class="modal-close" onclick="this.closest('.modal-backdrop').remove()">×</button><div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><h2 style="margin:0">${r.code}</h2><p class="muted">Orden de servicio · ${r.date}</p></div><span class="badge ${colors[r.st]}">${r.st.replaceAll('_',' ')}</span></div><div class="grid-2" style="margin-top:1rem"><div class="card panel"><div class="muted">Cliente</div><strong>${r.c}</strong></div><div class="card panel"><div class="muted">Equipo</div><strong>${r.eq}</strong></div></div><h3 style="margin-top:1.5rem">Historial de estados</h3><ul class="timeline"><li><strong>EN_REPARACION</strong><div class="muted">02/12/2026 · Luis M.</div></li><li><strong>APROBADO</strong><div class="muted">01/12/2026 · Cliente aprobó S/ 180</div></li><li><strong>DIAGNOSTICO</strong><div class="muted">30/11/2026 · Luis M.</div></li></ul><div style="display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ghost" onclick="toast('PDF simulado')">Descargar PDF</button><button class="btn btn-primary" onclick="toast('Estado actualizado')">Cambiar estado</button></div></div>`; document.body.appendChild(m); m.addEventListener('click',e=>{if(e.target===m)m.remove()}); }
+</script>
+</body></html>
