@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de Administración · Santa Lucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/prototipo.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="sidebar">
+    <a class="brand" href="admin.html"><span class="logo">SL</span><span>Santa Lucía<small>PANEL ADMINISTRATIVO</small></span></a>
+    <nav class="admin-nav">
+      <button class="active" data-view="dashboard" onclick="showView('dashboard')">📊 Dashboard</button>
+      <button data-view="ventas" onclick="showView('ventas')">🧾 Ventas y pedidos</button>
+      <button data-view="productos" onclick="showView('productos')">📦 Productos</button>
+      <button data-view="inventario" onclick="showView('inventario')">🏷️ Inventario</button>
+      <div class="nav-sep"></div>
+      <button data-view="citas" onclick="showView('citas')">📅 Citas</button>
+      <button data-view="reparaciones" onclick="showView('reparaciones')">🛠️ Reparaciones</button>
+      <div class="nav-sep"></div>
+      <button data-view="usuarios" onclick="showView('usuarios')">👥 Usuarios y roles</button>
+      <button data-view="reportes" onclick="showView('reportes')">📄 Reportes</button>
+      <div class="nav-sep"></div>
+      <button data-view="seguridad" onclick="showView('seguridad')">🔐 Seguridad</button>
+      <button data-view="configuracion" onclick="showView('configuracion')">⚙️ Configuración</button>
+      <button data-view="reclamaciones" onclick="showView('reclamaciones')">📝 Reclamaciones</button>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <div class="user">
+        <div class="admin-avatar">CR</div>
+        <div><strong>Carlos Ramírez</strong><div style="color:#93C5FD;font-size:.78rem">Administrador</div></div>
+      </div>
+      <a class="btn btn-ghost" style="width:100%;border-color:rgba(255,255,255,.2);color:#fff" href="login.html">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="left">
+        <button class="admin-toggle" id="adminToggle" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+      </div>
+      <div class="actions">
+        <input class="input search" placeholder="Buscar pedidos, productos, clientes…" aria-label="Buscar">
+        <button class="btn btn-ghost" onclick="toast('No hay notificaciones nuevas')" aria-label="Notificaciones">🔔</button>
+        <div class="admin-avatar">CR</div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="admin-view" data-view="dashboard">
+        <div class="admin-page-head">
+          <div><h1>Panel de Administración</h1><p>Buenos días, Carlos. Resumen operativo de Santa Lucía.</p></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn btn-ghost" onclick="toast('Reporte impreso (simulado)')">Imprimir</button>
+            <button class="btn btn-primary" onclick="toast('Datos actualizados')">Actualizar datos</button>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card"><h3>Alertas</h3><div id="alerts"></div></div>
+          <div class="admin-card">
+            <h3>Acciones rápidas</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+              <button class="btn btn-outline" onclick="showView('productos');openProductForm()">Nuevo producto</button>
+              <button class="btn btn-outline" onclick="showView('citas')">Asignar técnico</button>
+              <button class="btn btn-outline" onclick="showView('ventas')">Validar pago</button>
+              <button class="btn btn-outline" onclick="showView('reclamaciones')">Ver reclamos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card" style="margin-bottom:1rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><h3 style="margin:0">Últimos pedidos</h3><button class="btn btn-ghost" onclick="showView('ventas')">Ver todos</button></div>
+          <div class="admin-table-wrap" style="margin-top:.75rem"><table class="admin-table"><thead><tr><th>Código</th><th>Cliente</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+        </div>
+
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><h3 style="margin:0">Citas próximas</h3><button class="btn btn-ghost" onclick="showView('citas')">Ver todas</button></div>
+          <div class="admin-table-wrap" style="margin-top:.75rem"><table class="admin-table"><thead><tr><th>Código</th><th>Cliente</th><th>Fecha y hora</th><th>Técnico</th><th>Estado</th></tr></thead><tbody id="upcomingAppointments"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ===== VENTAS ===== -->
+      <section class="admin-view" data-view="ventas" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Ventas y pedidos</h1><p>Gestiona pedidos, pagos y entregas.</p></div>
+          <button class="btn btn-primary" onclick="toast('Nueva venta (simulada)')">Nueva venta</button>
+        </div>
+        <div class="admin-toolbar">
+          <input class="input" id="orderSearch" placeholder="Buscar código, cliente o producto…">
+          <select class="input" id="orderStatus">
+            <option value="">Todos los estados</option>
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="PAGO_REVISION">Pago en revisión</option>
+            <option value="PAGADO">Pagado</option>
+            <option value="EN_PREPARACION">En preparación</option>
+            <option value="ENVIADO">Enviado</option>
+            <option value="ENTREGADO">Entregado</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+          <select class="input" id="orderDate">
+            <option value="">Todas las fechas</option>
+            <option>02/12/2026</option>
+            <option>01/12/2026</option>
+            <option>30/11/2026</option>
+          </select>
+          <button class="btn btn-ghost" onclick="renderOrders()">Filtrar</button>
+          <span class="muted" id="ordersCount"></span>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Código</th><th>Fecha</th><th>Cliente</th><th>Total</th><th>Pago</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+      </section>
+
+      <!-- ===== PRODUCTOS ===== -->
+      <section class="admin-view" data-view="productos" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Productos</h1><p>Catálogo de repuestos y accesorios.</p></div>
+          <button class="btn btn-primary" onclick="openProductForm()">Nuevo producto</button>
+        </div>
+        <div class="admin-toolbar">
+          <input class="input" id="productSearch" placeholder="Buscar producto, código o marca…">
+          <select class="input" id="productCat">
+            <option value="">Todas las categorías</option>
+            <option>Bombas</option>
+            <option>Tarjetas electrónicas</option>
+            <option>Motores</option>
+            <option>Sensores</option>
+            <option>Accesorios</option>
+          </select>
+          <select class="input" id="productStatus">
+            <option value="">Todos</option>
+            <option value="active">Activos</option>
+            <option value="inactive">Inactivos</option>
+          </select>
+          <button class="btn btn-ghost" onclick="renderProducts()">Filtrar</button>
+          <span class="muted" id="productsCount"></span>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID</th><th>Código</th><th>Imagen</th><th>Producto</th><th>Marca</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+      </section>
+
+      <!-- ===== INVENTARIO ===== -->
+      <section class="admin-view" data-view="inventario" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Inventario</h1><p>Control de stock y valor del inventario.</p></div>
+          <button class="btn btn-ghost" onclick="toast('Reporte de inventario (simulado)')">Exportar</button>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Producto</th><th>Código</th><th>Stock actual</th><th>Stock mínimo</th><th>Estado</th><th>Última actualización</th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
+      </section>
+
+      <!-- ===== CITAS ===== -->
+      <section class="admin-view" data-view="citas" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Citas</h1><p>Agenda, asignación de técnicos y seguimiento.</p></div>
+          <button class="btn btn-primary" onclick="toast('Nueva cita (simulada)')">Nueva cita</button>
+        </div>
+        <div class="admin-toolbar">
+          <select class="input" id="apptStatus">
+            <option value="">Todos los estados</option>
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="CONFIRMADA">Confirmada</option>
+            <option value="EN_ATENCION">En atención</option>
+            <option value="ATENDIDA">Atendida</option>
+            <option value="NO_ASISTIO">No asistió</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+          <select class="input" id="apptTech">
+            <option value="">Todos los técnicos</option>
+            <option>Luis M.</option>
+            <option>Pedro Q.</option>
+            <option>Ana R.</option>
+          </select>
+          <button class="btn btn-ghost" onclick="renderAppointments()">Filtrar</button>
+          <span class="muted" id="apptsCount"></span>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Código</th><th>Cliente</th><th>Equipo</th><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Técnico</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="appointmentsTable"></tbody></table></div>
+      </section>
+
+      <!-- ===== REPARACIONES ===== -->
+      <section class="admin-view" data-view="reparaciones" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Reparaciones</h1><p>Órdenes de servicio y estado del taller.</p></div>
+        </div>
+        <div class="admin-toolbar">
+          <select class="input" id="repairStatus">
+            <option value="">Todos los estados</option>
+            <option value="RECIBIDO">Recibido</option>
+            <option value="DIAGNOSTICO">Diagnóstico</option>
+            <option value="ESPERANDO_APROBACION">Esperando aprobación</option>
+            <option value="APROBADO">Aprobado</option>
+            <option value="EN_REPARACION">En reparación</option>
+            <option value="ESPERANDO_REPUESTO">Esperando repuesto</option>
+            <option value="REPARADO">Reparado</option>
+            <option value="LISTO_ENTREGA">Listo para entrega</option>
+            <option value="ENTREGADO">Entregado</option>
+            <option value="NO_REPARABLE">No reparable</option>
+            <option value="CANCELADO">Cancelado</option>
+          </select>
+          <button class="btn btn-ghost" onclick="renderRepairs()">Filtrar</button>
+          <span class="muted" id="repairsCount"></span>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>OS</th><th>Cliente</th><th>Equipo</th><th>Estado</th><th>Técnico</th><th>Ingreso</th><th>Costo est.</th><th>Acciones</th></tr></thead><tbody id="repairsTable"></tbody></table></div>
+      </section>
+
+      <!-- ===== USUARIOS ===== -->
+      <section class="admin-view" data-view="usuarios" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Usuarios y roles</h1><p>Gestión de acceso al sistema.</p></div>
+          <button class="btn btn-primary" onclick="openUserForm()">Nuevo usuario</button>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th>Acciones</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+      </section>
+
+      <!-- ===== REPORTES ===== -->
+      <section class="admin-view" data-view="reportes" style="display:none">
+        <div class="admin-page-head"><div><h1>Reportes</h1><p>Exporta información del negocio.</p></div></div>
+        <div class="admin-grid-3">
+          <div class="admin-card"><h3>Ventas</h3><p class="muted">Pedidos, ingresos y métodos de pago.</p><button class="btn btn-outline" onclick="toast('Reporte de ventas generado (simulado)')">Ver reporte</button></div>
+          <div class="admin-card"><h3>Inventario</h3><p class="muted">Stock, valorización y productos agotados.</p><button class="btn btn-outline" onclick="toast('Reporte de inventario generado (simulado)')">Ver reporte</button></div>
+          <div class="admin-card"><h3>Citas</h3><p class="muted">Agenda, asistencia y técnicos.</p><button class="btn btn-outline" onclick="toast('Reporte de citas generado (simulado)')">Ver reporte</button></div>
+          <div class="admin-card"><h3>Reparaciones</h3><p class="muted">Órdenes, tiempos y estados.</p><button class="btn btn-outline" onclick="toast('Reporte de reparaciones generado (simulado)')">Ver reporte</button></div>
+          <div class="admin-card"><h3>Clientes</h3><p class="muted">Registros, frecuencia y recurrencia.</p><button class="btn btn-outline" onclick="toast('Reporte de clientes generado (simulado)')">Ver reporte</button></div>
+          <div class="admin-card"><h3>Reclamaciones</h3><p class="muted">Reclamos, quejas y tiempos de respuesta.</p><button class="btn btn-outline" onclick="toast('Reporte de reclamaciones generado (simulado)')">Ver reporte</button></div>
+        </div>
+      </section>
+
+      <!-- ===== SEGURIDAD ===== -->
+      <section class="admin-view" data-view="seguridad" style="display:none">
+        <div class="admin-page-head"><div><h1>Seguridad de acceso</h1><p>IPs, cuentas bloqueadas y eventos.</p></div></div>
+        <div class="admin-grid-2">
+          <div class="admin-card"><h3>IPs con intentos fallidos</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>IP</th><th>Intentos</th><th>Último intento</th><th>Estado</th></tr></thead><tbody><tr><td>190.117.24.8</td><td>6</td><td>02/12/2026 08:12</td><td><span class="admin-status st-red">Bloqueada</span></td></tr><tr><td>181.65.10.22</td><td>4</td><td>01/12/2026 22:40</td><td><span class="admin-status st-pending">En observación</span></td></tr><tr><td>200.48.33.19</td><td>2</td><td>01/12/2026 18:05</td><td><span class="admin-status st-gray">Normal</span></td></tr></tbody></table></div></div>
+          <div class="admin-card"><h3>Cuentas bloqueadas</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Usuario</th><th>Motivo</th><th>Desde</th><th>Acción</th></tr></thead><tbody><tr><td>jsalas</td><td>5 intentos fallidos</td><td>20/11/2026</td><td><button class="btn btn-ghost" onclick="toast('Cuenta desbloqueada (simulado)')">Desbloquear</button></td></tr></tbody></table></div></div>
+        </div>
+        <div class="admin-card" style="margin-top:1rem"><h3>Historial de eventos</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Fecha</th><th>Usuario</th><th>Evento</th><th>IP</th></tr></thead><tbody><tr><td>02/12/2026 08:12</td><td>carlos</td><td>Inicio de sesión correcto</td><td>190.117.24.8</td></tr><tr><td>01/12/2026 22:40</td><td>jsalas</td><td>Intento fallido</td><td>181.65.10.22</td></tr><tr><td>01/12/2026 18:05</td><td>lmendoza</td><td>Cambio de contraseña</td><td>200.48.33.19</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- ===== CONFIGURACIÓN ===== -->
+      <section class="admin-view" data-view="configuracion" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Configuración</h1><p>Identidad, contacto y pagos de la tienda.</p></div>
+          <button class="btn btn-primary" onclick="toast('Configuración guardada')">Guardar cambios</button>
+        </div>
+        <div class="admin-card" style="margin-bottom:1rem"><h3>Identidad</h3><div class="admin-form-grid"><div class="field"><label>Nombre comercial</label><input class="input" value="Santa Lucía Servicio Técnico"></div><div class="field"><label>RUC</label><input class="input" value="20512345678"></div><div class="field full"><label>Descripción</label><textarea class="input" rows="2">Repuestos originales, servicio técnico especializado y citas en taller o domicilio.</textarea></div></div></div>
+        <div class="admin-card" style="margin-bottom:1rem"><h3>Contacto</h3><div class="admin-form-grid"><div class="field"><label>WhatsApp</label><input class="input" value="+51 987 654 321"></div><div class="field"><label>Correo</label><input class="input" value="ventas@santalucia.pe"></div><div class="field"><label>Dirección</label><input class="input" value="Av. Los Próceres 123, Lima"></div><div class="field"><label>Horario</label><input class="input" value="Lun a Sáb · 9:00 a 18:00"></div></div></div>
+        <div class="admin-card"><h3>Pagos</h3><div class="admin-form-grid"><div class="field"><label>Yape / Plin</label><input class="input" value="987 654 321"></div><div class="field"><label>Transferencia</label><input class="input" value="BCP · 193-1234567-0-12"></div><div class="field"><label>IGV</label><input class="input" value="18%"></div><div class="field"><label>Moneda</label><input class="input" value="Soles (PEN)"></div></div></div>
+      </section>
+
+      <!-- ===== RECLAMACIONES ===== -->
+      <section class="admin-view" data-view="reclamaciones" style="display:none">
+        <div class="admin-page-head">
+          <div><h1>Libro de reclamaciones</h1><p>Gestión de reclamos y quejas.</p></div>
+          <button class="btn btn-ghost" onclick="toast('Exportación CSV (simulada)')">Exportar CSV</button>
+        </div>
+        <div class="admin-toolbar">
+          <select class="input" id="complaintStatus">
+            <option value="">Todos los estados</option>
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="EN_REVISION">En revisión</option>
+            <option value="RESPONDIDO">Respondido</option>
+            <option value="CERRADO">Cerrado</option>
+          </select>
+          <button class="btn btn-ghost" onclick="renderComplaints()">Filtrar</button>
+          <span class="muted" id="complaintsCount"></span>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Número</th><th>Fecha</th><th>Consumidor</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="complaintsTable"></tbody></table></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="assets/prototipo.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

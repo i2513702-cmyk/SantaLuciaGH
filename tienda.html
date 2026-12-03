@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo · Santa Lucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/prototipo.css">
+</head>
+<body>
+<header class="topbar"><div class="container"><div class="nav">
+  <a class="brand" href="index.html"><span class="logo">SL</span><span>Santa Lucía<small>SERVICIO TÉCNICO</small></span></a>
+  <nav class="nav-links"><a href="index.html">Inicio</a><a class="active" href="tienda.html">Catálogo</a><a href="cita.html">Agendar cita</a><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="tienda.html#carrito" aria-label="Carrito">🛒<span class="cart-count" id="cartCount">0</span></a><a class="btn btn-primary hide-mobile" href="cita.html">Agendar una cita</a><button class="icon-btn menu-btn" id="menuBtn">☰</button></div>
+</div><div class="mobile-nav" id="mobileNav"><a href="index.html">Inicio</a><a href="tienda.html">Catálogo</a><a href="cita.html">Agendar cita</a><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a></div></div></header>
+
+<section class="section" style="padding-bottom:1.5rem">
+  <div class="container">
+    <span class="eyebrow">🔧 Repuestos originales y accesorios</span>
+    <h1 style="margin-top:1rem">Nuestros productos</h1>
+    <p class="muted" style="max-width:70ch">Componentes y accesorios para tu equipo, con entrega en taller o a domicilio. Precios en soles e IGV incluido.</p>
+    <div class="card" style="padding:1rem;margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+      <input id="search" class="input" style="flex:1;min-width:240px" placeholder="Buscar por producto, marca, modelo o palabra clave…">
+      <select id="brand" class="input" style="max-width:200px"><option value="">Todas las marcas</option><option>LG</option><option>Samsung</option><option>Whirlpool</option><option>Mabe</option></select>
+      <label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" id="onlyOffers"> Solo ofertas</label>
+      <button class="btn btn-primary" id="filterBtn">Filtrar</button>
+      <button class="btn btn-ghost" id="clearBtn">Limpiar</button>
+    </div>
+    <div class="chips" id="cats" style="margin-top:1rem"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:1rem;flex-wrap:wrap">
+      <p class="muted" id="resultCount" style="margin:0"></p>
+      <div class="chips"><button class="chip active" data-sort="relevance">Relevancia</button><button class="chip" data-sort="price">Menor precio</button></div>
+    </div>
+    <div class="grid-4" id="productGrid"></div>
+    <div id="emptyState" style="display:none;text-align:center;padding:3rem 1rem"><div style="font-size:3rem">🔍</div><h3>No encontramos productos con esos filtros</h3><p class="muted">Prueba con otra palabra o limpia los filtros.</p><button class="btn btn-outline" onclick="clearFilters()">Limpiar filtros</button></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="carrito">
+  <div class="container split">
+    <div class="card panel">
+      <h2 style="font-size:1.5rem">Tu carrito</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead><tbody id="cartBody"></tbody></table></div>
+      <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-ghost" onclick="openModal('confirmModal')">Vaciar carrito</button><a class="btn btn-primary" href="checkout.html">Ir a pagar</a></div>
+    </div>
+    <div class="card panel" style="align-self:start">
+      <h3>Resumen</h3><div style="display:flex;justify-content:space-between;margin:.75rem 0"><span class="muted">Subtotal</span><strong id="subTotal">S/ 0.00</strong></div>
+      <div style="display:flex;justify-content:space-between;margin:.75rem 0"><span class="muted">IGV 18%</span><strong id="igvTotal">S/ 0.00</strong></div>
+      <div style="border-top:1px solid var(--border);padding-top:.75rem;display:flex;justify-content:space-between;margin:.75rem 0"><span style="font-weight:800">Total</span><strong id="grandTotal" style="font-size:1.4rem;color:var(--primary-dark)">S/ 0.00</strong></div>
+      <p class="muted" style="font-size:.9rem">Tu carrito te esperará por 3 horas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="confirmModal"><div class="modal" style="max-width:420px"><button class="modal-close" onclick="closeModal('confirmModal')">×</button><h3>¿Vaciar carrito?</h3><p class="muted">Se quitarán todos los productos seleccionados.</p><div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="btn btn-ghost" onclick="closeModal('confirmModal')">Cancelar</button><button class="btn btn-primary" onclick="clearCart()">Sí, vaciar</button></div></div></div>
+
+<div class="modal-backdrop" id="productModal"><div class="modal"><button class="modal-close" onclick="closeModal('productModal')">×</button><div id="productDetail"></div></div></div>
+
+<footer class="footer"><div class="container footer-grid"><div><div class="brand" style="color:#fff"><span class="logo">SL</span><span>Santa Lucía<small style="color:#BFDBFE">SERVICIO TÉCNICO</small></span></div><p style="color:#BFDBFE;margin-top:1rem">Diagnóstico honesto, garantía de 90 días y atención a domicilio o en taller.</p></div><div><strong>Contacto</strong><p style="color:#BFDBFE">Av. 28 de Julio 723<br>Chilca, Huancayo<br>+51 964 618 892</p></div><div><strong>Enlaces</strong><p><a href="index.html">Inicio</a><br><a href="cita.html">Agendar cita</a><br><a href="#carrito">Carrito</a></p></div></div></footer>
+<a href="https://wa.me/51964618892" target="_blank" rel="noopener" style="position:fixed;right:1rem;bottom:1rem;background:#22C55E;color:#fff;padding:.85rem 1.1rem;border-radius:999px;font-weight:800;box-shadow:var(--shadow);z-index:90">WhatsApp</a>
+
+<script src="assets/prototipo.js"></script>
+<script>
+const products=[
+ {id:'p1',name:'Bomba de desagüe universal',brand:'LG',cat:'Bombas',price:45,old:55,img:'assets/img/servicio-lavadora.webp',desc:'Bomba de desagüe compatible con lavadoras LG y otras marcas. Caudal alto y bajo consumo.'},
+ {id:'p2',name:'Tarjeta electrónica lavadora',brand:'Samsung',cat:'Tarjetas electrónicas',price:153,old:180,img:'assets/img/producto-default.svg',desc:'Tarjeta de control para lavadora Samsung. Repuesto original probado antes de entregar.'},
+ {id:'p3',name:'Motor de secadora',brand:'Whirlpool',cat:'Motores',price:320,img:'assets/img/servicio-secadora.webp',desc:'Motor para secadora Whirlpool. Incluye garantía de 90 días.'},
+ {id:'p4',name:'Sensor de temperatura',brand:'Mabe',cat:'Sensores',price:35,img:'assets/img/servicio-refrigeradora.webp',desc:'Sensor de temperatura para refrigeradora Mabe. Fácil instalación.'},
+ {id:'p5',name:'Kit de accesorios lavadora',brand:'Electrolux',cat:'Accesorios',price:65,img:'assets/img/servicio-lavadora.webp',desc:'Kit de mangueras y abrazaderas para mantenimiento de lavadora.'},
+ {id:'p6',name:'Capacitor de arranque',brand:'Bosch',cat:'Componentes eléctricos',price:28,img:'assets/img/producto-default.svg',desc:'Capacitor de arranque para motores de electrodomésticos.'},
+ {id:'p7',name:'Filtro de agua refrigeradora',brand:'LG',cat:'Otros',price:48,img:'assets/img/servicio-refrigeradora.webp',desc:'Filtro de agua para refrigeradora LG con dispensador.'},
+ {id:'p8',name:'Termostato de congeladora',brand:'Indurama',cat:'Sensores',price:52,img:'assets/img/servicio-congeladora.webp',desc:'Termostato de control para congeladora. Rango ajustable.'}
+];
+const cats=['Todas','Motores','Bombas','Tarjetas electrónicas','Sensores','Componentes eléctricos','Accesorios','Otros'];
+let activeCat='Todas', sortMode='relevance';
+function renderCats(){ $('#cats').innerHTML=cats.map(c=>`<button class="chip ${c===activeCat?'active':''}" data-cat="${c}">${c}${c!=='Todas'?` <span style="opacity:.7">${products.filter(p=>p.cat===c).length}</span>`:''}</button>`).join(''); $$('#cats .chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderCats();renderProducts()}); }
+function filtered(){ const q=$('#search').value.toLowerCase().trim(), brand=$('#brand').value, offers=$('#onlyOffers').checked;
+ let list=products.filter(p=> (activeCat==='Todas'||p.cat===activeCat) && (!brand||p.brand===brand) && (!offers||p.old) && (!q||[p.name,p.brand,p.cat,p.desc].join(' ').toLowerCase().includes(q)));
+ if(sortMode==='price') list.sort((a,b)=>a.price-b.price); return list; }
+function renderProducts(){ const list=filtered(); $('#resultCount').textContent=`Mostrando ${list.length} producto${list.length===1?'':'s'}`; $('#emptyState').style.display=list.length?'none':'block'; $('#productGrid').style.display=list.length?'grid':'none';
+ $('#productGrid').innerHTML=list.map(p=>`<article class="card product-card" onclick="openProduct('${p.id}')"><div class="product-img"><img src="${p.img}" alt="${p.name}"><div class="badges">${p.old?`<span class="badge badge-orange">Oferta</span>`:''}</div></div><div class="product-body"><div class="meta">${p.brand} · ${p.cat}</div><h4>${p.name}</h4><p class="muted" style="font-size:.9rem;margin:0">${p.desc.slice(0,70)}…</p><div class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><button class="btn btn-primary" onclick="event.stopPropagation();addToCart({id:'${p.id}',name:'${p.name}',brand:'${p.brand}',price:${p.price},img:'${p.img}',qty:1})">Agregar al carrito</button></div></article>`).join(''); }
+function openProduct(id){ const p=products.find(x=>x.id===id); if(!p) return; const rel=products.filter(x=>x.id!==id).slice(0,3);
+ $('#productDetail').innerHTML=`<div class="grid-2"><div><img src="${p.img}" style="width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover"></div><div><div class="meta">${p.brand} · ${p.cat}</div><h2 style="font-size:1.8rem">${p.name}</h2><div class="price" style="font-size:1.8rem">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><p class="muted">Precio incluye IGV. Stock sujeto a disponibilidad.</p><p>${p.desc}</p><ul style="padding-left:1.1rem;color:var(--muted)"><li>Garantía de 90 días</li><li>Repuesto original</li><li>Entrega a domicilio o recojo en taller</li></ul><div style="display:flex;gap:.5rem;align-items:center;margin-top:1rem"><div class="qty"><button onclick="document.getElementById('detailQty').textContent=Math.max(1,+document.getElementById('detailQty').textContent-1)">−</button><span id="detailQty">1</span><button onclick="document.getElementById('detailQty').textContent=Math.min(10,+document.getElementById('detailQty').textContent+1)">+</button></div><button class="btn btn-primary" onclick="addToCart({id:'${p.id}',name:'${p.name}',brand:'${p.brand}',price:${p.price},img:'${p.img}',qty:+document.getElementById('detailQty').textContent});closeModal('productModal')">Agregar al carrito</button></div></div></div><hr style="border:0;border-top:1px solid var(--border);margin:1.5rem 0"><h3>También te puede interesar</h3><div class="grid-3">${rel.map(r=>`<div class="card" style="padding:.75rem"><img src="${r.img}" style="height:110px;width:100%;object-fit:cover;border-radius:8px"><strong style="display:block;margin-top:.5rem">${r.name}</strong><span class="price" style="font-size:1rem">${money(r.price)}</span></div>`).join('')}</div>`;
+ openModal('productModal'); }
+function clearFilters(){ $('#search').value='';$('#brand').value='';$('#onlyOffers').checked=false;activeCat='Todas';sortMode='relevance';renderCats();renderProducts(); }
+$('#filterBtn').onclick=renderProducts; $('#search').oninput=renderProducts; $('#brand').onchange=renderProducts; $('#onlyOffers').onchange=renderProducts; $('#clearBtn').onclick=clearFilters;
+$$('[data-sort]').forEach(b=>b.onclick=()=>{sortMode=b.dataset.sort;$$('[data-sort]').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts()});
+renderCats(); renderProducts();
+</script>
+</body>
+</html>

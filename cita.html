@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agendar cita · Santa Lucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/prototipo.css">
+</head>
+<body>
+<header class="topbar"><div class="container"><div class="nav">
+  <a class="brand" href="index.html"><span class="logo">SL</span><span>Santa Lucía<small>SERVICIO TÉCNICO</small></span></a>
+  <nav class="nav-links"><a href="index.html">Inicio</a><a href="tienda.html">Catálogo</a><a class="active" href="cita.html">Agendar cita</a><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="tienda.html#carrito" aria-label="Carrito">🛒<span class="cart-count" id="cartCount">0</span></a><a class="btn btn-outline hide-mobile" href="tienda.html">Ver catálogo</a><button class="icon-btn menu-btn" id="menuBtn">☰</button></div>
+</div><div class="mobile-nav" id="mobileNav"><a href="index.html">Inicio</a><a href="tienda.html">Catálogo</a><a href="cita.html">Agendar cita</a><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a></div></div></header>
+
+<section class="section" style="padding-bottom:1rem"><div class="container">
+  <span class="eyebrow">📅 Agenda tu servicio técnico</span>
+  <h1 style="margin-top:1rem;font-size:clamp(2rem,4vw,3.4rem)">Agenda tu cita de servicio técnico</h1>
+  <p class="muted" style="max-width:70ch">Lleva tu equipo a nuestro taller o solicita atención a domicilio. Diagnóstico sin costo y garantía de 90 días.</p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="stepper" id="stepper"><span class="step active">1. Tus datos</span><span class="step">2. Equipo</span><span class="step">3. Fecha y hora</span><span class="step">4. Problema</span></div>
+  <div class="split">
+    <div>
+      <div class="card form-card" data-step="1">
+        <h2 style="font-size:1.4rem">Tus datos</h2>
+        <p class="muted">Estos datos vienen de tu cuenta. Para editarlos, ve a Mi perfil.</p>
+        <div class="form-grid">
+          <div class="field"><label>Documento</label><input class="input" value="45678912" readonly> <div class="error-msg"></div></div>
+          <div class="field"><label>Nombres</label><input class="input" value="Ana" readonly></div>
+          <div class="field"><label>Apellidos</label><input class="input" value="Torres" readonly></div>
+          <div class="field"><label>Celular</label><input class="input" value="964 618 892" readonly></div>
+          <div class="field full"><label>Correo</label><input class="input" value="ana.torres@correo.com" readonly></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="nextStep(2)">Continuar</button></div>
+      </div>
+
+      <div class="card form-card" data-step="2" style="display:none">
+        <h2 style="font-size:1.4rem">Tu electrodoméstico</h2>
+        <div class="form-grid">
+          <div class="field"><label for="tipo">Tipo de electrodoméstico *</label><select id="tipo" class="input" required><option value="">Selecciona</option><option>Lavadora</option><option>Secadora</option><option>Refrigeradora</option><option>Congeladora</option><option>Microondas</option><option>Cocina</option><option>Otro</option></select><div class="error-msg"></div></div>
+          <div class="field"><label for="marca">Marca *</label><select id="marca" class="input" required><option value="">Selecciona</option><option>LG</option><option>Samsung</option><option>Whirlpool</option><option>Electrolux</option><option>Bosch</option><option>Otro</option></select><div class="error-msg"></div></div>
+          <div class="field" id="tipoOtroWrap" style="display:none"><label>Especifica el tipo</label><input class="input" placeholder="Ej. freidora de aire"><div class="error-msg"></div></div>
+          <div class="field" id="marcaOtraWrap" style="display:none"><label>Especifica la marca</label><input class="input" placeholder="Ej. Miray"><div class="error-msg"></div></div>
+          <div class="field"><label>Modelo</label><input id="modelo" class="input" placeholder="Ej. TurboWash 3.0"></div>
+          <div class="field"><label>Número de serie</label><input id="serie" class="input" placeholder="Ej. LG-123456"></div>
+          <div class="field"><label>Color</label><input id="color" class="input" placeholder="Ej. Blanco"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:.5rem"><button class="btn btn-ghost" onclick="nextStep(1)">Atrás</button><button class="btn btn-primary" onclick="nextStep(3)">Continuar</button></div>
+      </div>
+
+      <div class="card form-card" data-step="3" style="display:none">
+        <h2 style="font-size:1.4rem">Fecha y hora</h2>
+        <label class="field"><span style="font-weight:700">Tipo de atención *</span></label>
+        <div class="grid-2" style="margin-bottom:1rem">
+          <button class="card" id="tallerBtn" type="button" style="padding:1rem;text-align:left;cursor:pointer;border:2px solid var(--primary-dark)"><strong>🏪 Taller</strong><div class="muted">Av. 28 de Julio 723, Chilca</div></button>
+          <button class="card" id="domicilioBtn" type="button" style="padding:1rem;text-align:left;cursor:pointer;border:2px solid var(--border)"><strong>🏠 Domicilio</strong><div class="muted">Atención en tu hogar</div></button>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="fecha">Fecha *</label><input id="fecha" type="date" class="input" required><div class="error-msg"></div></div>
+          <div class="field"><label>Horarios disponibles</label><div id="slots" class="slot-grid"></div><div class="error-msg"></div></div>
+        </div>
+        <div id="domicilioFields" style="display:none">
+          <div class="form-grid"><div class="field"><label>Distrito *</label><select class="input" id="distrito"><option value="">Selecciona</option><option>Tambo</option><option>Chilca</option><option>Pilcomayo</option><option>Huancán</option><option>Huayucachi</option><option>Viques</option></select><div class="error-msg"></div></div><div class="field"><label>Dirección *</label><input class="input" id="direccion" placeholder="Calle, número, referencia"><div class="error-msg"></div></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:.5rem"><button class="btn btn-ghost" onclick="nextStep(2)">Atrás</button><button class="btn btn-primary" onclick="nextStep(4)">Continuar</button></div>
+      </div>
+
+      <div class="card form-card" data-step="4" style="display:none">
+        <h2 style="font-size:1.4rem">Descripción del problema</h2>
+        <div class="field"><label for="problema">¿Qué le pasa a tu equipo? *</label><textarea id="problema" class="input" rows="5" required placeholder="Ej. La lavadora no centrifuga y hace ruido al lavar."></textarea><div class="error-msg"></div></div>
+        <div class="field"><label for="obs">Observaciones (opcional)</label><textarea id="obs" class="input" rows="3" placeholder="Horario preferido, acceso, etc."></textarea></div>
+        <label style="display:flex;gap:.6rem;align-items:flex-start;margin-bottom:1rem"><input type="checkbox" id="acepta" style="margin-top:.3rem"><span class="muted">Acepto que Santa Lucía me contacte para coordinar el servicio y confirmar el diagnóstico.</span></label>
+        <div class="error-msg" id="aceptaErr"></div>
+        <div style="display:flex;justify-content:space-between;gap:.5rem"><button class="btn btn-ghost" onclick="nextStep(3)">Atrás</button><button class="btn btn-primary" onclick="confirmar()">Confirmar mi cita</button></div>
+      </div>
+    </div>
+    <aside class="card panel" style="align-self:start">
+      <h3>Resumen de tu cita</h3>
+      <div style="display:flex;justify-content:space-between;margin:.6rem 0"><span class="muted">Equipo</span><strong id="sumEquipo">—</strong></div>
+      <div style="display:flex;justify-content:space-between;margin:.6rem 0"><span class="muted">Atención</span><strong id="sumTipo">Taller</strong></div>
+      <div style="display:flex;justify-content:space-between;margin:.6rem 0"><span class="muted">Fecha</span><strong id="sumFecha">—</strong></div>
+      <div style="display:flex;justify-content:space-between;margin:.6rem 0"><span class="muted">Hora</span><strong id="sumHora">—</strong></div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0">
+      <div style="display:flex;justify-content:space-between;margin:.6rem 0"><span class="muted">Costo estimado</span><strong id="sumCosto">A evaluar</strong></div>
+      <p class="muted" style="font-size:.88rem">El diagnóstico es sin costo. El precio final se confirma antes de reparar.</p>
+      <div class="badge badge-blue">Garantía de 90 días</div>
+    </aside>
+  </div>
+</div></section>
+
+<div class="modal-backdrop" id="successModal"><div class="modal" style="max-width:520px;text-align:center"><button class="modal-close" onclick="closeModal('successModal')">×</button><div style="font-size:3rem">✅</div><h2>Cita registrada</h2><p class="muted">Te contactaremos para confirmar la asignación del técnico.</p><div class="card panel" style="text-align:left;margin:1rem 0"><div style="display:flex;justify-content:space-between"><span>Código</span><strong id="resCode">—</strong></div><div style="display:flex;justify-content:space-between"><span>Fecha y hora</span><strong id="resWhen">—</strong></div><div style="display:flex;justify-content:space-between"><span>Estado</span><span class="badge badge-orange">Pendiente de técnico</span></div></div><div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-outline" href="index.html">Volver al inicio</a><a class="btn btn-primary" href="tienda.html">Ver repuestos</a></div></div></div>
+
+<footer class="footer"><div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><strong>Santa Lucía Servicio Técnico</strong><span style="color:#BFDBFE">Av. 28 de Julio 723 · Chilca, Huancayo · +51 964 618 892</span></div></footer>
+<script src="assets/prototipo.js"></script>
+<script>
+let currentStep=1, selectedSlot='', attention='Taller';
+const steps=[1,2,3,4];
+function showStep(n){ currentStep=n; $$('[data-step]').forEach(d=>d.style.display=+d.dataset.step===n?'block':'none'); $$('#stepper .step').forEach((s,i)=>{s.classList.toggle('active',i+1===n);s.classList.toggle('done',i+1<n)}); window.scrollTo({top:120,behavior:'smooth'}); }
+function nextStep(n){ if(n>currentStep){ if(currentStep===2 && !$('#tipo').value){ toast('Selecciona el tipo de electrodoméstico'); return; } if(currentStep===3 && (!selectedSlot || !$('#fecha').value)){ toast('Selecciona fecha y horario'); return; } if(currentStep===3 && attention==='Domicilio' && (!$('#distrito').value || !$('#direccion').value.trim())){ toast('Completa distrito y dirección para atención a domicilio'); return; } } showStep(n); }
+function genSlots(){ const date=$('#fecha').value; if(!date){ $('#slots').innerHTML='<span class="muted">Selecciona una fecha</span>'; return; } const hours=['09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00']; const taken=['11:00','15:00']; $('#slots').innerHTML=hours.map(h=>`<button type="button" class="slot ${selectedSlot===h?'selected':''}" ${taken.includes(h)?'disabled':''} onclick="pickSlot('${h}')">${h}</button>`).join(''); }
+function pickSlot(h){ selectedSlot=h; genSlots(); $('#sumHora').textContent=h; }
+$('#fecha').onchange=()=>{selectedSlot='';genSlots();$('#sumHora').textContent='—';$('#sumFecha').textContent=$('#fecha').value||'—';};
+$('#tipo').onchange=e=>{ $('#tipoOtroWrap').style.display=e.target.value==='Otro'?'flex':'none'; $('#sumEquipo').textContent=e.target.value||'—'; };
+$('#marca').onchange=e=>{ $('#marcaOtraWrap').style.display=e.target.value==='Otro'?'flex':'none'; };
+$('#tallerBtn').onclick=()=>{attention='Taller';$('#domicilioBtn').style.borderColor='var(--border)';$('#tallerBtn').style.borderColor='var(--primary-dark)';$('#domicilioFields').style.display='none';$('#sumTipo').textContent='Taller';};
+$('#domicilioBtn').onclick=()=>{attention='Domicilio';$('#tallerBtn').style.borderColor='var(--border)';$('#domicilioBtn').style.borderColor='var(--primary-dark)';$('#domicilioFields').style.display='block';$('#sumTipo').textContent='Domicilio';};
+function confirmar(){ const prob=$('#problema'); if(attention==='Domicilio' && (!$('#distrito').value || !$('#direccion').value.trim())){ toast('Completa distrito y dirección para atención a domicilio'); return; } if(!prob.value.trim()){ prob.closest('.field').classList.add('error'); prob.closest('.field').querySelector('.error-msg').textContent='Cuéntanos qué falla tiene tu equipo'; return; } if(!$('#acepta').checked){ $('#aceptaErr').textContent='Debes aceptar para continuar'; return; }
+ $('#resCode').textContent='RS-'+Math.floor(1000+Math.random()*9000); $('#resWhen').textContent=`${$('#fecha').value} · ${selectedSlot}`; openModal('successModal'); }
+showStep(1); genSlots();
+</script>
+</body></html>

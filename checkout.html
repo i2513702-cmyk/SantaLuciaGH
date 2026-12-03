@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · Santa Lucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/prototipo.css">
+</head>
+<body>
+<header class="topbar"><div class="container"><div class="nav">
+  <a class="brand" href="index.html"><span class="logo">SL</span><span>Santa Lucía<small>SERVICIO TÉCNICO</small></span></a>
+  <nav class="nav-links"><a href="index.html">Inicio</a><a href="tienda.html">Catálogo</a><a href="cita.html">Agendar cita</a><a href="index.html#contacto">Contacto</a></nav>
+  <div class="nav-actions"><a class="btn btn-ghost hide-mobile" href="tienda.html">Seguir comprando</a><button class="icon-btn menu-btn" id="menuBtn">☰</button></div>
+</div><div class="mobile-nav" id="mobileNav"><a href="index.html">Inicio</a><a href="tienda.html">Catálogo</a><a href="cita.html">Agendar cita</a><a href="index.html#contacto">Contacto</a></div></div></header>
+
+<section class="section" style="padding-bottom:1rem"><div class="container"><h1 style="font-size:clamp(2rem,4vw,3.2rem)">Finaliza tu compra</h1><p class="muted">Revisa tu pedido, elige la forma de pago y confirma.</p></div></section>
+
+<section class="section" style="padding-top:0"><div class="container split">
+  <div>
+    <div class="card form-card" style="margin-bottom:1rem">
+      <h2 style="font-size:1.35rem">Datos del cliente</h2>
+      <label style="display:flex;gap:.6rem;align-items:center;margin-bottom:1rem;font-weight:600"><input type="checkbox" id="guest"> Compra en mostrador / invitado</label>
+      <div class="form-grid">
+        <div class="field"><label>DNI / RUC</label><div style="display:flex;gap:.5rem"><input id="doc" class="input" placeholder="45678912"><button class="btn btn-outline" type="button" onclick="toast('Datos encontrados: Ana Torres')">Buscar</button></div></div>
+        <div class="field"><label>Nombres</label><input id="names" class="input" placeholder="Ana"></div>
+        <div class="field"><label>Apellidos</label><input id="surname" class="input" placeholder="Torres"></div>
+        <div class="field"><label>Celular</label><input id="phone" class="input" placeholder="964 618 892"></div>
+        <div class="field full"><label>Correo</label><input id="email" class="input" placeholder="ana.torres@correo.com"></div>
+      </div>
+    </div>
+    <div class="card form-card">
+      <h2 style="font-size:1.35rem">Forma de pago</h2>
+      <div class="grid-2" id="payMethods">
+        <button type="button" class="card pay active" data-pay="yape" style="padding:1rem;text-align:left;border:2px solid var(--primary-dark)"><strong>📱 Yape</strong><div class="muted">Pago inmediato</div></button>
+        <button type="button" class="card pay" data-pay="efectivo" style="padding:1rem;text-align:left;border:2px solid var(--border)"><strong>💵 Efectivo</strong><div class="muted">Pago en taller</div></button>
+        <button type="button" class="card pay" data-pay="transferencia" style="padding:1rem;text-align:left;border:2px solid var(--border)"><strong>🏦 Transferencia</strong><div class="muted">BCP / depósito</div></button>
+        <button type="button" class="card pay" data-pay="tarjeta" style="padding:1rem;text-align:left;border:2px solid var(--border)"><strong>💳 Tarjeta</strong><div class="muted">Pago presencial</div></button>
+      </div>
+      <div id="payInfo" style="margin-top:1rem"></div>
+      <label style="display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem"><input type="checkbox" id="terms" style="margin-top:.3rem"><span class="muted">Acepto los términos, el precio incluye IGV y el stock está sujeto a disponibilidad.</span></label>
+      <div class="error-msg" id="termsErr"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="confirmOrder()">Confirmar pedido</button>
+    </div>
+  </div>
+  <aside class="card panel" style="align-self:start">
+    <h3>Resumen del pedido</h3>
+    <div id="orderItems" style="margin:1rem 0"></div>
+    <div style="display:flex;justify-content:space-between;margin:.5rem 0"><span class="muted">Subtotal</span><strong id="subTotal">S/ 0.00</strong></div>
+    <div style="display:flex;justify-content:space-between;margin:.5rem 0"><span class="muted">IGV 18%</span><strong id="igvTotal">S/ 0.00</strong></div>
+    <div style="border-top:1px solid var(--border);padding-top:.75rem;display:flex;justify-content:space-between;margin:.5rem 0"><strong>Total</strong><strong id="grandTotal" style="font-size:1.35rem;color:var(--primary-dark)">S/ 0.00</strong></div>
+    <p class="muted" style="font-size:.9rem">Recibirás tu comprobante por correo. También puedes descargarlo en PDF.</p>
+  </aside>
+</div></section>
+
+<div class="modal-backdrop" id="successModal"><div class="modal" style="max-width:520px;text-align:center"><div style="font-size:3rem">🎉</div><h2>¡Pedido registrado!</h2><p class="muted">Tu pedido quedó pendiente de validación de pago.</p><div class="card panel" style="text-align:left;margin:1rem 0"><div style="display:flex;justify-content:space-between"><span>N° pedido</span><strong id="orderCode">—</strong></div><div style="display:flex;justify-content:space-between"><span>Total</span><strong id="orderTotal">—</strong></div><div style="display:flex;justify-content:space-between"><span>Estado</span><span class="badge badge-orange">Pago pendiente</span></div></div><div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-outline" href="tienda.html">Seguir comprando</a><button class="btn btn-primary" onclick="toast('Comprobante PDF simulado')">Descargar comprobante</button></div></div></div>
+
+<footer class="footer"><div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><strong>Santa Lucía Servicio Técnico</strong><span style="color:#BFDBFE">Av. 28 de Julio 723 · Chilca, Huancayo · +51 964 618 892</span></div></footer>
+<script src="assets/prototipo.js"></script>
+<script>
+const payData={
+ yape:'<div class="card panel" style="background:#F0FDF4"><strong>Yape</strong><p class="muted">Yapea al <strong>964 618 892</strong> a nombre de Santa Lucía Servicio Técnico. Luego envía la captura por WhatsApp.</p></div>',
+ efectivo:'<div class="card panel" style="background:#F0F9FF"><strong>Efectivo</strong><p class="muted">Acércate al taller a pagar en efectivo. Horario: Lun a Sáb, 9:00 – 19:00.</p></div>',
+ transferencia:'<div class="card panel" style="background:#EFF6FF"><strong>Transferencia / depósito</strong><p class="muted">Banco BCP · RUC 20605305998<br>Cuenta 35595697902083<br>CCI 00235519569790208363<br>Titular: Santa Lucia Servicio Tecnico</p></div>',
+ tarjeta:'<div class="card panel" style="background:#FFF7ED"><strong>Tarjeta</strong><p class="muted">Pago presencial en el taller con tarjeta de débito o crédito. Te confirmamos al recibir el pedido.</p></div>'
+};
+function renderPay(pay){ $('#payInfo').innerHTML=payData[pay]; $$('.pay').forEach(b=>b.style.borderColor=b.dataset.pay===pay?'var(--primary-dark)':'var(--border)'); }
+$$('.pay').forEach(b=>b.onclick=()=>renderPay(b.dataset.pay)); renderPay('yape');
+$('#guest').onchange=e=>{ ['#doc','#names','#surname','#phone','#email'].forEach((s,i)=>{ const el=$(s); el.readOnly=e.target.checked; if(e.target.checked){ el.value=''; el.placeholder='Opcional en mostrador'; } else { el.value=['45678912','Ana','Torres','964 618 892','ana.torres@correo.com'][i]; } }); };
+function renderOrder(){ const box=$('#orderItems'); if(!state.cart.length){ box.innerHTML='<p class="muted">No hay productos en el carrito. <a href="tienda.html" style="color:var(--primary-dark);font-weight:700">Ir al catálogo</a></p>'; } else { box.innerHTML=state.cart.map(i=>`<div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem"><img src="${i.img}" style="width:44px;height:44px;border-radius:8px;object-fit:cover"><div style="flex:1"><strong style="font-size:.92rem">${i.name}</strong><div class="muted" style="font-size:.82rem">${i.qty} × ${money(i.price)}</div></div><strong>${money(i.price*i.qty)}</strong></div>`).join(''); }
+ const sub=state.cart.reduce((a,i)=>a+i.price*i.qty,0), igv=sub*.18, tot=sub+igv; $('#subTotal').textContent=money(sub); $('#igvTotal').textContent=money(igv); $('#grandTotal').textContent=money(tot); return tot;
+}
+function confirmOrder(){ if(!$('#terms').checked){ $('#termsErr').textContent='Debes aceptar para continuar'; return; } $('#termsErr').textContent=''; if(!state.cart.length){ toast('Tu carrito está vacío'); return; } const tot=renderOrder(); $('#orderCode').textContent='PED-'+Math.floor(1000+Math.random()*9000); $('#orderTotal').textContent=money(tot); openModal('successModal'); }
+renderOrder();
+</script>
+</body></html>
