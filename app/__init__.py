@@ -2,7 +2,7 @@
 
 import os
 
-from flask import Flask, render_template, url_for
+from flask import Flask, jsonify, render_template, request, url_for
 
 from app.config import config_map
 from app.decorators import bloquear_compras_sin_rol
@@ -30,8 +30,48 @@ def create_app() -> Flask:
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     # --- Inicializar extensiones ---
-    cors.init_app(app)
+    # CORS explícito para /api/*: permite fetch/XHR desde el mismo origen y
+    # también desde file:// (origen null) en pruebas locales. Sin esto, los
+    # navegadores bloquean la respuesta y nada aparece en Fetch/XHR.
+    cors.init_app(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
     bcrypt.init_app(app)
+
+    # --- Endpoints de salud / descubrimiento (visibles en Fetch/XHR) ---
+    from app.supabase_client import is_configured as _supabase_configurado
+
+    @app.get("/api/health")
+    def _api_health():
+        return jsonify({
+            "ok": True,
+            "servicio": "SantaLuciaGH",
+            "supabase_configurado": _supabase_configurado(),
+            "endpoints": [
+                "/api/health",
+                "/api/v1/",
+                "/api/v1/public/home",
+                "/api/v1/products",
+                "/api/v1/auth/me",
+                "/api/v1/cart",
+                "/api/clientes/buscar/<numero_documento>",
+                "/supabase/status",
+            ],
+        }), 200
+
+    @app.get("/api/v1/")
+    def _api_v1_index():
+        return jsonify({
+            "ok": True,
+            "servicio": "SantaLuciaGH API v1",
+            "supabase_configurado": _supabase_configurado(),
+            "ejemplos": [
+                "GET /api/v1/public/home",
+                "GET /api/v1/products",
+                "GET /api/v1/catalog/categories",
+                "POST /api/v1/auth/login",
+                "GET /api/v1/auth/me",
+            ],
+            "nota": "Si supabase_configurado es false, crea .env desde .env.example con tus claves reales de Supabase.",
+        }), 200
 
     # --- Blueprints ---
     from app.routes import admin, api, auth, carrito, checkout, citas, identidad, kpi, libro_reclamaciones, main, pedidos, reportes, seguridad, ventas, worker
@@ -53,6 +93,11 @@ def create_app() -> Flask:
     app.register_blueprint(api.bp)
     app.register_blueprint(identidad.bp)
     app.register_blueprint(libro_reclamaciones.bp)
+
+    # --- API REST v1 (E01–E78) ---
+    from app.api import bp as api_v1_bp
+
+    app.register_blueprint(api_v1_bp)
 
     # --- Comandos CLI ---
     from app.cli import register_cli
@@ -158,6 +203,10 @@ def create_app() -> Flask:
 
         from app.security import csrf_valido
 
+        # La API REST usa JWT y no formularios HTML: queda fuera del CSRF web.
+        if request.path.startswith("/api/v1/"):
+            return None
+
         if request.method != "POST":
             return None
 
@@ -175,12 +224,78 @@ def create_app() -> Flask:
         return redirect(destino)
 
     # --- Manejadores de errores ---
+    def _error_api(codigo: str, mensaje: str, status: int):
+        if request.path.startswith("/api/v1/"):
+            return (
+                jsonify(
+                    {
+                        "codigo": codigo,
+                        "mensaje": mensaje,
+                        "error": mensaje,
+                        "status_code": status,
+                    }
+                ),
+                status,
+            )
+        return None
+
     @app.errorhandler(403)
     def forbidden(_):
+        respuesta = _error_api("SIN_PERMISO", "No tienes permiso para realizar esta acción.", 403)
+        if respuesta:
+            return respuesta
         return render_template("errors/403.html"), 403
 
     @app.errorhandler(404)
     def not_found(_):
+        respuesta = _error_api("NO_ENCONTRADO", "El recurso solicitado no existe.", 404)
+        if respuesta:
+            return respuesta
         return render_template("errors/404.html"), 404
+
+    @app.errorhandler(405)
+    def method_not_allowed(_):
+        respuesta = _error_api(
+            "METODO_NO_PERMITIDO",
+            "El método HTTP no está permitido para esta ruta.",
+            405,
+        )
+        if respuesta:
+            return respuesta
+        return render_template("errors/404.html"), 405
+
+    @app.errorhandler(413)
+    def payload_too_large(_):
+        respuesta = _error_api(
+            "ARCHIVO_MUY_GRANDE",
+            "La solicitud supera el tamaño máximo permitido.",
+            413,
+        )
+        if respuesta:
+            return respuesta
+        return render_template("errors/404.html"), 413
+
+    @app.errorhandler(500)
+    def internal_error(_):
+        # En /api/* siempre JSON (nunca HTML): así fetch().json() no rompe
+        # y la petición SÍ se ve en DevTools > Network > Fetch/XHR.
+        if request.path.startswith("/api/"):
+            from app.supabase_client import is_configured as _cfg
+
+            detalle = "Error interno del servidor."
+            if not _cfg():
+                detalle = (
+                    "Supabase no está configurado: falta el archivo .env. "
+                    "Copia .env.example a .env y pon SUPABASE_URL, SUPABASE_KEY "
+                    "y SUPABASE_SERVICE_KEY reales, luego reinicia python app.py"
+                )
+            return jsonify({
+                "codigo": "ERROR_INTERNO",
+                "mensaje": detalle,
+                "error": detalle,
+                "status_code": 500,
+                "ok": False,
+            }), 500
+        return render_template("errors/500.html"), 500
 
     return app
