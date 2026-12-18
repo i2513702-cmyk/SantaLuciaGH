@@ -47,30 +47,13 @@ def create_app() -> Flask:
             "supabase_configurado": _supabase_configurado(),
             "endpoints": [
                 "/api/health",
-                "/api/v1/",
-                "/api/v1/public/home",
-                "/api/v1/products",
-                "/api/v1/auth/me",
-                "/api/v1/cart",
+                "/api/inicio",
+                "/api/sesion",
+                "/api/tienda/productos",
+                "/api/carrito",
                 "/api/clientes/buscar/<numero_documento>",
                 "/supabase/status",
             ],
-        }), 200
-
-    @app.get("/api/v1/")
-    def _api_v1_index():
-        return jsonify({
-            "ok": True,
-            "servicio": "SantaLuciaGH API v1",
-            "supabase_configurado": _supabase_configurado(),
-            "ejemplos": [
-                "GET /api/v1/public/home",
-                "GET /api/v1/products",
-                "GET /api/v1/catalog/categories",
-                "POST /api/v1/auth/login",
-                "GET /api/v1/auth/me",
-            ],
-            "nota": "Si supabase_configurado es false, crea .env desde .env.example con tus claves reales de Supabase.",
         }), 200
 
     # --- Blueprints ---
@@ -93,11 +76,6 @@ def create_app() -> Flask:
     app.register_blueprint(api.bp)
     app.register_blueprint(identidad.bp)
     app.register_blueprint(libro_reclamaciones.bp)
-
-    # --- API REST v1 (E01–E78) ---
-    from app.api import bp as api_v1_bp
-
-    app.register_blueprint(api_v1_bp)
 
     # --- Comandos CLI ---
     from app.cli import register_cli
@@ -203,10 +181,6 @@ def create_app() -> Flask:
 
         from app.security import csrf_valido
 
-        # La API REST usa JWT y no formularios HTML: queda fuera del CSRF web.
-        if request.path.startswith("/api/v1/"):
-            return None
-
         if request.method != "POST":
             return None
 
@@ -222,7 +196,7 @@ def create_app() -> Flask:
 
     # --- Manejadores de errores ---
     def _error_api(codigo: str, mensaje: str, status: int):
-        if request.path.startswith("/api/v1/"):
+        if request.path.startswith("/api/"):
             return (
                 jsonify(
                     {
