@@ -18,9 +18,9 @@ if not exist ".env" (
 echo Arrancando en http://127.0.0.1:5000  (Ctrl+C para detener)
 echo Prueba los endpoints en:
 echo   http://127.0.0.1:5000/api/health
-echo   http://127.0.0.1:5000/api/v1/
-echo   http://127.0.0.1:5000/api/v1/public/home
-echo   http://127.0.0.1:5000/api/v1/products
+echo   http://127.0.0.1:5000/api/inicio
+echo   http://127.0.0.1:5000/api/tienda/productos
+echo   http://127.0.0.1:5000/api/sesion
 echo En el navegador: F12 ^> Network ^> Fetch/XHR
 echo.
 python app.py
